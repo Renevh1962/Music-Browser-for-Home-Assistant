@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Music Browser Install Check</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <script src="./js/config.js"></script>
+</head>
+<body>
+  <div class="app-shell narrow">
+    <header class="topbar"><h1>🔧 Installatiecontrole</h1></header>
+    <section class="glass install-card">
+      <button id="runCheck">Controle uitvoeren</button>
+      <pre id="installLog">Klaar voor controle...</pre>
+    </section>
+  </div>
+  <script src="./js/helpers.js"></script>
+  <script src="./js/api.js"></script>
+  <script>
+    document.getElementById('runCheck').addEventListener('click', async () => {
+      const log = document.getElementById('installLog');
+      const write = (txt) => log.textContent += '\n' + txt;
+      log.textContent = 'Controle gestart...';
+      try {
+        const config = window.MUSIC_BROWSER_CONFIG;
+        if (!config) throw new Error('config.js niet gevonden of ongeldig.');
+        write('✅ config.js gevonden');
+        const api = new MusicApi(config);
+        const info = await api.info();
+        write('✅ Music Assistant bereikbaar: ' + info.server_version);
+        await api.connect();
+        write('✅ WebSocket verbonden en geauthenticeerd');
+        const players = await api.command('players/all', {});
+        write('✅ Spelers gevonden: ' + players.length);
+        const player = players.find(p => p.player_id === config.playerId);
+        write(player ? '✅ Gekozen player gevonden: ' + player.name : '⚠️ Gekozen player niet gevonden');
+        api.close();
+        write('\nKlaar. Open nu index.html');
+      } catch (err) {
+        write('❌ Fout: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

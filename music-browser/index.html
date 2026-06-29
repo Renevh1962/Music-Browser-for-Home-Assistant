@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Browser</title>
+  <link rel="stylesheet" href="./css/main.css" />
+  <script src="./js/config.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Music Browser for Home Assistant</div>
+        <h1>🎵 Music Browser</h1>
+      </div>
+      <div class="status-pill" id="connectionStatus">Opstarten...</div>
+    </header>
+
+    <main class="layout">
+      <section class="search-panel glass">
+        <div class="search-row">
+          <input id="searchInput" placeholder="Zoek artiest, album of track..." autocomplete="off" />
+          <button id="clearSearch" title="Zoekveld wissen">Wissen</button>
+        </div>
+
+        <div class="quick-row">
+          <button data-query="George Michael">George Michael</button>
+          <button data-query="Michael Jackson">Michael Jackson</button>
+          <button data-query="Genesis">Genesis</button>
+          <button data-query="Frank Boeijen">Frank Boeijen</button>
+        </div>
+
+        <div class="section-heading">
+          <h2>Resultaten</h2>
+          <span id="searchSummary">Typ minimaal 2 tekens.</span>
+        </div>
+
+        <div id="results" class="results empty-state">
+          <p>Begin met zoeken. Albums kun je direct afspelen op de Eversolo.</p>
+        </div>
+      </section>
+
+      <aside class="now-panel glass">
+        <h2>Nu speelt</h2>
+        <div class="now-cover" id="nowCover">♪</div>
+        <div class="now-title" id="nowTitle">Nog niets bekend</div>
+        <div class="now-meta" id="nowMeta">Music Assistant wordt uitgelezen...</div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progressFill"></div></div>
+          <div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+        </div>
+        <div class="player-buttons">
+          <button id="prevBtn">⏮</button>
+          <button id="playPauseBtn">⏯</button>
+          <button id="nextBtn">⏭</button>
+        </div>
+        <div class="small-log" id="smallLog">Release 0.5.2 cache-fix</div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./js/helpers.js?v=052"></script>
+  <script src="./js/cover-service.js?v=052"></script>
+  <script src="./js/api.js?v=052"></script>
+  <script src="./js/player.js?v=052"></script>
+  <script src="./js/search.js?v=052"></script>
+  <script src="./js/ui.js?v=052"></script>
+  <script src="./js/app.js?v=052"></script>
+</body>
+</html>
