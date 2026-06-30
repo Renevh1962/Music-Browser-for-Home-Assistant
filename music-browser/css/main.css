@@ -151,3 +151,74 @@ h2{margin:0;font-size:22px}
 .album-card.cover-missing .item-debug{
   color:#ffb8b8;
 }
+
+/* Release 0.6.1: albumdetails vanuit werkende v0.5.2 basis */
+.album-card{cursor:pointer}
+.album-card .secondary-btn{cursor:pointer}
+.album-modal.hidden{display:none}
+.album-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:28px}
+.album-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(10px)}
+.album-modal-panel{position:relative;width:min(1180px,94vw);max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.16);border-radius:30px;background:linear-gradient(135deg,rgba(16,28,47,.98),rgba(5,12,24,.98));box-shadow:0 30px 90px rgba(0,0,0,.55);padding:28px}
+.modal-close{position:absolute;top:18px;left:18px;width:54px;height:54px;border-radius:16px;padding:0;font-size:30px;background:var(--accent);z-index:2}
+.album-modal-content{padding-top:54px}
+.modal-detail-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:start}
+.modal-cover-fixed{width:250px;height:250px;border-radius:20px;overflow:hidden;background:#07111f;display:flex;align-items:center;justify-content:center;font-size:72px;border:1px solid rgba(255,255,255,.13);box-shadow:0 16px 45px rgba(0,0,0,.28)}
+.modal-cover-fixed img{width:100%;height:100%;object-fit:contain;background:#07111f;display:block}
+.modal-cover-placeholder{font-size:72px}.modal-kicker{color:var(--muted);font-size:16px;margin-top:22px}.modal-detail-left h2{font-size:34px;line-height:1.05;margin:6px 0 4px}.modal-artist-line{font-size:20px;color:#dbe7f7;margin-bottom:16px}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.modal-cover-status,.modal-uri{color:var(--muted);font-size:13px;line-height:1.35;word-break:break-all}.modal-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.modal-info-grid span{display:block;color:var(--muted);font-size:15px;margin-bottom:6px}.modal-info-grid strong{font-size:18px}.modal-divider{height:1px;background:rgba(255,255,255,.12);margin:24px 0}.modal-detail-right h3{font-size:20px;margin:0 0 14px}.modal-track-list{display:grid;gap:2px}.modal-track-row{display:grid;grid-template-columns:40px minmax(0,1fr) 58px 42px;gap:10px;align-items:center;min-height:42px;border-bottom:1px solid rgba(255,255,255,.07);color:#e9f1ff}.modal-track-number,.modal-track-duration{color:var(--muted)}.modal-track-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.modal-track-play{padding:7px 9px;border-radius:12px;background:rgba(159,242,200,.95)}.modal-track-empty{color:var(--muted);border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:18px;line-height:1.45}
+@media(max-width:840px){.album-modal{align-items:flex-start;padding:14px}.album-modal-panel{padding:18px;border-radius:24px}.album-modal-content{padding-top:58px}.modal-detail-grid{grid-template-columns:1fr;gap:24px}.modal-cover-fixed{width:250px;height:250px}.modal-info-grid{grid-template-columns:1fr}.modal-track-row{grid-template-columns:34px minmax(0,1fr) 48px 38px}.modal-detail-left h2{font-size:28px}}
+
+
+/* Release 0.6.2: harde modal layout fix, ook als oude CSS deels gecachet was */
+body .album-modal.hidden{display:none!important}
+body .album-modal{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:28px!important}
+body .album-modal-backdrop{position:absolute!important;inset:0!important;background:rgba(0,0,0,.68)!important;backdrop-filter:blur(10px)!important}
+body .album-modal-panel{position:relative!important;width:min(1180px,94vw)!important;max-height:90vh!important;overflow:auto!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:30px!important;background:linear-gradient(135deg,rgba(16,28,47,.98),rgba(5,12,24,.98))!important;box-shadow:0 30px 90px rgba(0,0,0,.55)!important;padding:28px!important}
+body .album-modal-content{padding-top:54px!important}
+body .modal-detail-grid{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;gap:44px!important;align-items:start!important}
+body .modal-cover-fixed{width:250px!important;height:250px!important;max-width:250px!important;max-height:250px!important;border-radius:20px!important;overflow:hidden!important;background:#07111f!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:72px!important;border:1px solid rgba(255,255,255,.13)!important;box-shadow:0 16px 45px rgba(0,0,0,.28)!important}
+body .modal-cover-fixed img{width:250px!important;height:250px!important;max-width:250px!important;max-height:250px!important;object-fit:contain!important;background:#07111f!important;display:block!important}
+body .modal-detail-left h2{font-size:34px!important;line-height:1.05!important;margin:6px 0 4px!important}
+body .modal-info-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+body .modal-track-row{display:grid!important;grid-template-columns:40px minmax(0,1fr) 58px 42px!important;gap:10px!important;align-items:center!important;min-height:42px!important;border-bottom:1px solid rgba(255,255,255,.07)!important}
+@media(max-width:840px){body .album-modal{align-items:flex-start!important;padding:14px!important}body .modal-detail-grid{grid-template-columns:1fr!important;gap:24px!important}}
+
+.modal-track-status{color:var(--muted);font-size:14px;margin:-6px 0 12px;}
+body .modal-track-status{color:var(--muted)!important;font-size:14px!important;margin:-6px 0 12px!important;}
+
+
+/* Release 0.6.4: rustiger resultaatenscherm en compacte tracklijst */
+.group-count{color:var(--muted);font-size:14px;font-weight:600;margin-left:4px}
+.result-group-track{display:none!important}
+.card-actions{gap:8px;padding:10px 12px}
+.card-actions button{padding:8px 10px;border-radius:12px;font-size:13px}
+.album-card .play-btn{padding:8px 10px}
+.album-card .secondary-btn{padding:8px 10px}
+body .modal-track-list{display:grid!important;gap:0!important}
+body .modal-track-row{grid-template-columns:34px minmax(0,1fr) 50px 30px!important;gap:8px!important;min-height:32px!important;font-size:14px!important;padding:2px 0!important}
+body .modal-track-number{font-size:13px!important;text-align:right!important}
+body .modal-track-duration{font-size:13px!important;text-align:right!important}
+body .modal-track-play{width:26px!important;height:26px!important;min-width:26px!important;border-radius:999px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:11px!important;line-height:1!important}
+body .modal-detail-right h3{font-size:18px!important;margin:0 0 8px!important}
+body .modal-track-status{font-size:12px!important;margin:-2px 0 6px!important}
+body .modal-divider{margin:16px 0!important}
+body .modal-info-grid{gap:14px!important}
+body .modal-info-grid span{font-size:13px!important;margin-bottom:4px!important}
+body .modal-info-grid strong{font-size:16px!important}
+
+/* Release 0.6.5: artist mode */
+.artist-card{cursor:pointer}
+.artist-mode-banner{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:center;
+  border:1px solid rgba(159,242,200,.25);
+  background:linear-gradient(135deg,rgba(159,242,200,.10),rgba(65,182,255,.08));
+  border-radius:24px;
+  padding:18px 20px;
+}
+.artist-mode-banner h2{font-size:28px;margin:2px 0 4px;color:var(--text)}
+.artist-mode-banner p{margin:0;color:var(--muted);line-height:1.4}
+.artist-mode-kicker{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent2);font-weight:800}
+.artist-mode-banner button{white-space:nowrap;background:rgba(255,255,255,.12);color:var(--text)}
+@media(max-width:700px){.artist-mode-banner{align-items:flex-start;flex-direction:column}.artist-mode-banner button{width:100%}}

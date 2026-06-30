@@ -78,12 +78,43 @@ class MusicApi {
     return this.command('music/search', { search_query: query, limit });
   }
 
+  searchAlbumsForArtist(artistName, limit = 500) {
+    return this.command('music/search', {
+      search_query: artistName,
+      media_types: ['album'],
+      artist: artistName,
+      limit
+    });
+  }
+
   players() {
     return this.command('players/all', {});
   }
 
   queues() {
     return this.command('player_queues/all', {});
+  }
+
+
+  albumTracks(album) {
+    const itemId = this.albumItemId(album);
+    const provider = album?.provider || album?.provider_instance_id_or_domain || 'library';
+    if (!itemId) return Promise.resolve([]);
+    return this.command('music/albums/album_tracks', {
+      item_id: itemId,
+      provider_instance_id_or_domain: provider,
+      in_library_only: true
+    });
+  }
+
+  albumItemId(album) {
+    if (!album) return null;
+    if (album.item_id) return String(album.item_id);
+    if (album.uri) {
+      const match = String(album.uri).match(/album\/(.+)$/);
+      if (match) return decodeURIComponent(match[1]);
+    }
+    return null;
   }
 
   playMedia(queueId, uri) {

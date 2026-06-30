@@ -12,6 +12,8 @@
   const api = new MusicApi(config);
   const player = new PlayerController(api, config);
   const search = new SearchController(api, config, coverService);
+  ui.setAlbumTrackLoader((album) => api.albumTracks(album));
+  ui.setArtistAlbumsHandler((artist) => search.showArtistAlbums(artist));
 
   player.onUpdate = (p) => ui.renderPlayer(p);
   search.onStatus = (text) => ui.setSummary(text);
@@ -33,7 +35,7 @@
       ui.setConnection(`Verbonden met MA ${info.server_version}`, 'ok');
       await player.loadPlayer();
       player.startPolling();
-      ui.log('Release 0.5 cover-engine • Player: ' + (player.player?.name || 'onbekend'));
+      ui.log('Release 0.6.5 artist filter • Player: ' + (player.player?.name || 'onbekend'));
       const last = localStorage.getItem('music-browser:last-query') || '';
       if (last) {
         document.getElementById('searchInput').value = last;
